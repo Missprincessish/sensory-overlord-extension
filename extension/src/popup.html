@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sensory Overlord</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header class="hero">
+  <img src="../icons/icon128.png" alt="" class="logo">
+  <div class="brand">
+    <h1>Sensory <span>Overlord</span></h1>
+    <p id="site" class="chip"></p>
+  </div>
+  <label class="master" id="rowMaster" title="Turn everything on or off">
+    <input type="checkbox" class="switch big" id="master" aria-label="Sensory Overlord on or off">
+    <span id="masterWord">ALL ON</span>
+  </label>
+</header>
+<p id="offNote" class="offnote" hidden>Everything is off. Pages look normal again. Your choices are saved: turn it back on and they come back.</p>
+<div id="needAccess" class="access" hidden>
+  <p>Sensory Overlord needs your OK to work on websites.</p>
+  <button id="grantAccess" type="button" class="primary">Let it work on websites</button>
+</div>
+
+<main>
+<section id="secLook">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg>Look of the page</h2>
+  <div class="seg" role="radiogroup" aria-label="Page colors">
+    <button data-mode="off" role="radio"><i class="sw sw-off"></i>Normal</button>
+    <button data-mode="paper" role="radio"><i class="sw sw-paper"></i>Paper</button>
+    <button data-mode="dark" role="radio"><i class="sw sw-dark"></i>Dark</button>
+  </div>
+  <p class="desc">Dark turns a blinding white page a soft gray on every website, and keeps pictures and videos looking normal. Paper makes white pages softer and warmer without flipping them. Google Docs gets a look hand-tuned just for it.</p>
+
+  <label class="row" id="rowGentle"><span class="label">Gentle gray on every white page</span><input type="checkbox" class="switch" data-key="gentle"></label>
+  <p class="desc">Instead of flipping pages dark, Dark and Paper use the soft gray look hand-tuned for Google Docs on every white page. Black letters stay black. Pages that are already dark are left alone.</p>
+
+  <label class="row" id="rowText"><span class="label">Bigger text</span><input id="textSize" type="range" min="100" max="200" step="10"><output id="textSizeOut"></output></label>
+  <p class="desc">Makes the words on the page bigger. Pictures stay the same size.</p>
+
+  <label class="row" id="rowDys"><span class="label">Dyslexia font and spacing</span><input type="checkbox" class="switch" data-key="dyslexia"></label>
+  <p class="desc">Changes letters to OpenDyslexic, a font made to be easier to read, and adds space between letters, words and lines.</p>
+</section>
+
+<section id="secCalm">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.3 8 11 4.6-1.7 8-6 8-11V5z"/></svg>Calm things down</h2>
+  <label class="row" id="rowMotion"><span class="label">Stop flashing and motion</span><input type="checkbox" class="switch" data-key="motion"></label>
+  <p class="desc">Stops moving parts, blinking, sliding and moving pictures. Videos stop playing by themselves.</p>
+
+  <label class="row" id="rowCover"><span class="label">Cover moving things</span><input type="checkbox" class="switch" data-key="cover"></label>
+  <p class="desc">Puts a calm, plain block over video ads and moving pictures. Tap a block to see what is under it.</p>
+
+  <label class="row" id="rowSwap"><span class="label">Swap colors that bother me</span><input type="checkbox" class="switch" data-key="colorSwap"></label>
+  <p class="desc">Pick a color that bothers you and a calm color to use instead. Close shades get swapped too.</p>
+  <div id="swaps"></div>
+  <button id="addSwap" class="ghost small">+ Add a color to swap</button>
+</section>
+
+<section id="secColors">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.9-.7-1.3-.7-2.2 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5zM7.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>Colors</h2>
+  <label class="row" id="rowLabels"><span class="label">Color labels</span><input type="checkbox" class="switch" data-key="labels"></label>
+  <p class="desc">Point at anything and a small label tells you its color in words, like "dark green". Labels move out of the way of boxes you type in.</p>
+  <label class="row" id="rowHex"><span class="label">Show hex codes</span><input type="checkbox" class="switch" data-key="hex"></label>
+  <p class="desc">Adds the exact color code (like #1E8E3E) to the label. Helps if you're color-blind, or when you need to match or describe a color exactly.</p>
+</section>
+
+<section id="secUnderstand">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zm9 1v4h4M8 12h8v1.5H8zm0 3h8v1.5H8zm0-6h4v1.5H8z"/></svg>Understand the page</h2>
+  <button id="tldr" class="primary big">TLDR in plain words</button>
+  <p class="desc">Explains what this page says, part by part, in easy words a 4th grader can read. Hard words get explained. Great for research papers. The page text is sent to our server to be rewritten and is not kept.</p>
+  <div class="two" id="rowRead">
+    <button id="read">Read aloud</button><button id="stop">Stop reading</button>
+  </div>
+  <p class="desc">Reads the words you selected out loud. If nothing is selected, it reads the whole page. You can also right-click and pick "Read aloud".</p>
+  <div class="two" id="rowSave">
+    <button id="save">Save this page</button><button id="openSaved">My saved pages</button>
+  </div>
+  <p class="desc">Saves the link, named by date and website. If you made a TLDR, its main points are saved with it.</p>
+  <p id="saveMsg" class="note" hidden></p>
+</section>
+
+<section id="secRequest">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 21 3l-8 18-2-8z"/></svg>Request A Website</h2>
+  <p class="desc">Does a website still look wonky? Type it here and send. It goes straight to the person who hand-tunes websites.</p>
+  <form id="reqForm" class="two">
+    <input id="reqSite" maxlength="200" placeholder="Website, like reddit.com" aria-label="Website to request">
+    <button type="submit" class="primary">Send</button>
+  </form>
+  <p id="reqMsg" class="note" hidden></p>
+  <p class="desc" id="supported"></p>
+</section>
+
+<section id="secPrivacy">
+  <h2><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1v11H6V10zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>Privacy</h2>
+  <label class="row" id="rowCount"><span class="label">Count my use</span><input type="checkbox" class="switch" data-key="analytics"></label>
+  <p class="desc">Sends a random number, the date, the version and which switches are on, once a day, so we know people use it. Never your pages, links, words or name.</p>
+</section>
+</main>
+
+<footer>
+  <button id="showGuide" class="ghost">Show the guide</button>
+  <span id="ver"></span>
+</footer>
+
+<!-- Step-by-step guide. Shows once on first open; "Show the guide" brings it back. -->
+<div id="tour" hidden>
+  <div id="tourSpot"></div>
+  <div id="tourCard" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+    <p id="tourStep"></p>
+    <h3 id="tourTitle"></h3>
+    <p id="tourText"></p>
+    <div class="tourBtns">
+      <button id="tourSkip" class="ghost">Skip</button>
+      <span class="grow"></span>
+      <button id="tourBack">Back</button>
+      <button id="tourNext" class="primary">Next</button>
+    </div>
+  </div>
+</div>
+
+<script src="sites.js"></script>
+<script src="popup.js"></script>
+<script src="guide.js"></script>
+</body>
+</html>

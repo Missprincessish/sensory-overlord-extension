@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Sensory Overlord",
+  "version": "1.2.0",
+  "description": "An all-inclusive app to diminish over-stimulating features and flashing lights, decode jargon, with dark mode hand tuned by us.",
+  "action": { "default_title": "Sensory Overlord is ON. Click for settings. Double-click to turn everything off.",
+    "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" } },
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "background": { "service_worker": "src/background.js" },
+  "permissions": ["storage", "alarms", "contextMenus", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    { "matches": ["<all_urls>"], "js": ["src/sites.js", "src/modes.js", "src/content.js"], "run_at": "document_start", "all_frames": false }
+  ],
+  "web_accessible_resources": [ { "resources": ["fonts/*.woff2"], "matches": ["<all_urls>"] } ]
+}
