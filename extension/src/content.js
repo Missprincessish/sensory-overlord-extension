@@ -15,11 +15,22 @@
   let S = { ...DEFAULTS };
   const effective = () => (R.on === false ? { ...DEFAULTS, on: false, swaps: R.swaps } : R);
   const host = location.hostname;
-  const site = (typeof SO_SITES !== "undefined" ? SO_SITES : []).find(s => s.hosts.includes(host));
-  const isDocs = host === "docs.google.com";
+  const site = typeof SO_siteFor !== "undefined" ? SO_siteFor(location.href) : undefined;
+  const isDocs = host === "docs.google.com" && location.pathname.startsWith("/document/");
   const $ = (tag, props = {}) => Object.assign(document.createElement(tag), props);
   const root = () => document.documentElement;
 
+  // Builds our own generated filter markup with DOM calls. Pages with Trusted Types (Google Sheets, Slides) refuse innerHTML.
+  function buildSvg(parent, markup) {
+    const NS = "http://www.w3.org/2000/svg", stack = [parent];
+    for (const t of markup.match(/<\/?[^>]+>/g) || []) {
+      if (t.startsWith("</")) { stack.pop(); continue; }
+      const el = document.createElementNS(NS, t.match(/^<([\w:-]+)/)[1]);
+      for (const m of t.matchAll(/([\w:-]+)="([^"]*)"/g)) el.setAttribute(m[1], m[2]);
+      stack[stack.length - 1].appendChild(el);
+      if (!t.endsWith("/>")) stack.push(el);
+    }
+  }
   // ---------- shared: one style tag per feature ----------
   function setStyle(id, css) {
     let el = document.getElementById(id);
@@ -218,7 +229,7 @@ marquee{display:none!important}`);
         svg.id = "so-filter-svg"; svg.dataset.mode = want;
         svg.setAttribute("aria-hidden", "true");
         svg.style.cssText = "position:absolute;width:0;height:0;overflow:hidden";
-        svg.innerHTML = look[want];
+        buildSvg(svg, look[want]); // no innerHTML: Sheets and Slides block it (Trusted Types)
         root().appendChild(svg);
       }
       // Filter <body>. Our own panels live outside <body> (directly in <html>), so they keep their real colors.

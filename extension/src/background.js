@@ -100,7 +100,7 @@ async function syncEarlyCss() {
   const s = await chrome.storage.sync.get({ mode: "off", gentle: false, on: true });
   await chrome.scripting.unregisterContentScripts({ ids: ["so-early"] }).catch(() => {});
   if (s.on === false || (s.mode !== "dark" && s.mode !== "paper") || s.gentle) return;
-  const tuned = (typeof SO_SITES !== "undefined" ? SO_SITES : []).flatMap(x => x.hosts.map(h => `*://${h}/*`));
+  const tuned = (typeof SO_SITES !== "undefined" ? SO_SITES : []).flatMap(x => x.hosts.flatMap(h => (x.paths || ["/"]).map(p => `*://${h}${p}*`)));
   await chrome.scripting.registerContentScripts([{ id: "so-early", matches: ["<all_urls>"], excludeMatches: tuned,
     css: [`src/early-${s.mode}.css`], runAt: "document_start", allFrames: false, persistAcrossSessions: true }]).catch(e => console.warn("early css", e));
 }
@@ -118,34 +118,19 @@ async function showOnOff() {
   const { on } = await chrome.storage.sync.get({ on: true });
   await chrome.action.setIcon({ path: ICONS(on ? "" : "-off") }).catch(() => {});
   await chrome.action.setTitle({ title: on
-    ? "Sensory Overlord is ON. Click for settings. Double-click to turn everything off."
-    : "Sensory Overlord is OFF. Click for settings. Double-click to turn it back on." });
+    ? "Sensory Overlord is ON. Click for settings."
+    : "Sensory Overlord is OFF. Click for settings and the ON/OFF switch." });
 }
 async function openPanel() {
-  // Show the normal panel under the button. If the browser won't (older versions), open it in a small window.
-  try {
-    await chrome.action.setPopup({ popup: "src/popup.html" });
-    await chrome.action.openPopup();
-    self.SO_lastPanel = "popup";
-  } catch {
-    self.SO_lastPanel = "window";
-    await chrome.action.setPopup({ popup: "" }).catch(() => {});
-    chrome.windows.create({ url: chrome.runtime.getURL("src/popup.html?window=1"), type: "popup", width: 420, height: 680 });
-  }
+  try { await chrome.action.openPopup(); }
+  catch { chrome.windows.create({ url: chrome.runtime.getURL("src/popup.html?window=1"), type: "popup", width: 420, height: 680 }); }
 }
 async function toggleAll() {
   const { on } = await chrome.storage.sync.get({ on: true });
   await chrome.storage.sync.set({ on: !on });
 }
-// One click = open the panel. Double-click (two clicks within 350 ms) = turn everything on/off.
-let clickTimer = 0;
-function onButton() {
-  if (clickTimer) { clearTimeout(clickTimer); clickTimer = 0; return toggleAll(); }
-  clickTimer = setTimeout(() => { clickTimer = 0; openPanel(); }, 350);
-}
-chrome.action.onClicked.addListener(onButton);
 chrome.runtime.onStartup.addListener(showOnOff);
-self.SO_toggleAll = toggleAll; self.SO_button = onButton; // used by the tests
+self.SO_toggleAll = toggleAll; // used by the tests
 chrome.alarms.onAlarm.addListener(a => a.name === "daily" && dailyCheck());
 
 chrome.contextMenus.onClicked.addListener((info, tab) => {

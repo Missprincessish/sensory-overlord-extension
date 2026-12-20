@@ -89,6 +89,8 @@ input#reqSite { font:inherit; padding:8px 10px; border-radius:10px; border:1px s
 
 footer { display:flex; align-items:center; justify-content:space-between; padding:4px 14px 14px; color:var(--muted); font-size:12px; }
 footer button { font-size:13px; }
+footer .coffee { color:var(--muted); text-decoration:none; font-size:12px; }
+footer .coffee:hover { color:inherit; text-decoration:underline; }
 
 /* guide */
 #tour { position:fixed; inset:0; z-index:10; }

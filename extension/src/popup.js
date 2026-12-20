@@ -55,7 +55,6 @@ $("#grantAccess").onclick = async () => { if (await chrome.permissions.request({
 
 async function init() {
   // Opened from right-click "Open settings": put the toolbar button back to "click = on/off".
-  chrome.action.setPopup({ popup: "" }).catch(() => {});
   await checkAccess();
   S = { ...DEFAULTS, ...(await chrome.storage.sync.get(DEFAULTS)) };
   if (location.search.includes("window=1")) { // opened as its own small window: act on the page in the last browser window
@@ -64,8 +63,8 @@ async function init() {
   } else [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
   let host = "";
   try { host = new URL(tab.url).hostname; } catch { tab = null; }
-  info = { supported: SO_SITES.some(s => s.hosts.includes(host)) };
-  const site = SO_SITES.find(s => s.hosts.includes(host));
+  const site = tab ? SO_siteFor(tab.url) : undefined;
+  info = { supported: !!site };
   $("#site").textContent = tab && /^https?:/.test(tab.url) ? (site ? `${site.name} · hand-tuned look` : host) : "Open a website to use these.";
   if (!tab || !/^https?:/.test(tab.url)) tab = null;
   // Tabs opened before Sensory Overlord was installed don't have it yet: add it now, no reload needed.

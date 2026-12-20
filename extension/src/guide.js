@@ -3,7 +3,7 @@
 (() => {
   const STEPS = [
     { title: "Welcome, Overlord.", text: "This panel is your control room for fighting overstimulating web pages. This quick guide shows what each button does. Every switch is off until you turn it on, and you can turn anything off again at any time." },
-    { el: "#rowMaster", title: "The big ON/OFF", text: "This turns everything off at once, and pages go right back to normal. Your choices are saved for when you turn it back on. You can also double-click the shield in your toolbar: full color means on, grayed means off. One click opens this panel." },
+    { el: "#rowMaster", title: "The big ON/OFF", text: "This turns everything off at once, and pages go right back to normal. Your choices are saved for when you turn it back on. The shield in your toolbar shows it: full color means on, grayed means off." },
     { el: ".seg", title: "Page colors", text: "Normal leaves the page alone. Paper makes white pages softer and warmer. Dark turns white pages a soft gray, never pitch black, and pictures keep their real colors." },
     { el: "#rowGentle", title: "Gentle gray", text: "Prefer the soft gray look from Google Docs everywhere? Turn this on. White pages turn soft gray, black letters stay black, and pages that are already dark are left alone." },
     { el: "#rowText", title: "Bigger text", text: "Slide to make the words bigger on any website, for days when your eyes need it. Pictures stay the same size." },
